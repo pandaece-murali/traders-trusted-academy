@@ -1,69 +1,86 @@
 import Image from "next/image";
+import AcademyGallerySection from "./academy-gallery-section";
+import JourneySections from "./journey-sections";
+import LearningSection from "./learning-section";
+import PhilosophySection from "./philosophy-section";
+import RealitySection from "./reality-section";
+import SyllabusSection from "./syllabus-section";
+
+const benefits = ["Structured learning", "Risk-first mindset", "Practical education"];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <>
+      <main className="landing-shell">
+        <div className="ambient ambient-top" aria-hidden="true" />
+        <div className="ambient ambient-side" aria-hidden="true" />
+        <section className="hero-card" aria-labelledby="hero-title">
+        <header className="site-header">
+          <a className="brand" href="#top" aria-label="Traders Trusted Academy home">
+            <span className="brand-mark" aria-hidden="true">T</span>
+            <span className="brand-name">TRADERS TRUSTED<small>ACADEMY</small></span>
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          <nav className="main-nav" aria-label="Main navigation">
+            <a href="#top">Home</a>
+            <a href="#curriculum">Curriculum</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <a className="header-cta" href="#contact">Reserve your seat <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <div className="hero-content" id="top">
+          <div className="hero-copy">
+            <div className="admission"><span className="live-dot" /> Admission Open <i /> Limited Seats Left</div>
+            <h1 id="hero-title">Learn Options<br />With a <em>System</em> —<br />Not Guesswork.</h1>
+            <p className="hero-description">
+              Understand hedging, probability, position sizing and risk management through a structured approach to options education — designed for working professionals who value discipline over hype.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#contact">Reserve your seat <span aria-hidden="true">↗</span></a>
+              <a className="button button-secondary" href="#curriculum">View curriculum <span aria-hidden="true">↓</span></a>
+            </div>
+            <div className="benefit-list" aria-label="Course highlights">
+              {benefits.map((benefit, index) => (
+                <span className="benefit" key={benefit}>
+                  <span className="benefit-icon" aria-hidden="true">{index === 0 ? "▤" : index === 1 ? "◈" : "↗"}</span>
+                  {benefit}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="hero-visual" id="about">
+            <div className="visual-orbit orbit-one" aria-hidden="true" />
+            <div className="visual-orbit orbit-two" aria-hidden="true" />
+            <div className="portrait-frame">
+              <Image
+                src="/instructor.png"
+                alt="Options instructor speaking at a podium"
+                fill
+                priority
+                sizes="(max-width: 760px) 80vw, 42vw"
+                className="instructor-photo"
+              />
+            </div>
+            <div className="visual-tag"><span className="tag-icon">✳</span><span>DISCIPLINE FIRST<small>Trade with a plan</small></span></div>
+            <div className="visual-caption"><span className="caption-line" /> OPTIONS EDUCATION <b>·</b> BUILT ON PROCESS</div>
+          </div>
         </div>
+        <div className="hero-footer">
+          <span>OPTIONS EDUCATION FOR WORKING PROFESSIONALS</span>
+          <span className="footer-divider" />
+          <span>HEDGING <b>·</b> PROBABILITY <b>·</b> RISK MANAGEMENT</span>
+        </div>
+        </section>
+        <div className="page-note" id="contact"><span className="note-star">✳</span> A more thoughtful way to learn options.</div>
       </main>
-    </div>
+      <RealitySection />
+      <PhilosophySection />
+      <SyllabusSection />
+      <LearningSection />
+      <AcademyGallerySection />
+      <JourneySections />
+    </>
   );
 }
