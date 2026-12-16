@@ -187,6 +187,19 @@ h1 em { color: #8ac8ff; font-style: normal; }
   .scroll-progress { margin-top: 13px; }
 }
 
+@media (max-width: 680px) and (max-height: 700px) {
+  .reality-stage { min-height: 0; }
+  .reality-content { padding: 12px 0; }
+  .reality-heading { margin-bottom: 12px; }
+  .reality-heading h2 { margin: 8px 0; font-size: clamp(25px, 7vw, 32px); }
+  .reality-heading p { font-size: 12px; line-height: 1.4; }
+  .reality-card { padding: 12px 14px; }
+  .reality-card h3 { margin: 5px 0; font-size: 17px; }
+  .reality-card p { font-size: 12.5px; line-height: 1.4; }
+  .card-solution { margin-top: 7px; font-size: 12px; }
+  .scroll-progress { margin-top: 9px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reality-card, .scroll-progress > span, .schedule-marker, .schedule-copy { transition: none; }
@@ -376,7 +389,7 @@ h1 em { color: #8ac8ff; font-style: normal; }
   .module-card p { font-size: 16px; line-height: 1.5; }
   .module-index { font-size: 140px; }
   .syllabus-download { margin-top: 12px; padding: 16px 20px; }
-  .module-card { width: min(100%, 310px); }
+  .module-card { width: min(100%, 250px); padding: 20px; }
   .syllabus-download { min-height: 112px; padding: 19px 22px; }
   .download-mark { width: 48px; height: 48px; font-size: 28px; }
   .download-copy strong { font-size: 19px; }
@@ -835,8 +848,8 @@ h1 em { color: #8ac8ff; font-style: normal; }
   .syllabus-scrollspy a { min-height: 45px; font-size: 14px; }
   .syllabus-spy-marker { transform: translateY(calc(var(--active-index) * 48px)); }
   .module-card { width: min(100%, 420px); padding: 34px; }
-  .module-card h3 { font-size: 23px; }
-  .module-card p { font-size: 16px; }
+  .module-card h3 { font-size: 20px; }
+  .module-card p { font-size: 14px; }
   .syllabus-download { padding: 22px 28px; }
   .download-copy strong { font-size: 19px; }
   .download-copy small { font-size: 15px; }
@@ -857,7 +870,7 @@ h1 em { color: #8ac8ff; font-style: normal; }
 @media (min-width: 1024px) and (max-height: 760px) {
   .syllabus-scrollspy a { min-height: 28px; padding-top: 2px; padding-bottom: 2px; font-size: 14px; }
   .syllabus-spy-marker { height: 22px; transform: translateY(calc(var(--active-index) * 28px)); }
-  .module-card { width: min(100%, 310px); padding: 27px; }
+  .module-card { width: min(100%, 250px); padding: 20px; }
   .syllabus-download { min-height: 112px; padding: 18px 22px; }
   .download-mark { width: 46px; height: 46px; }
   .download-copy strong { font-size: 19px; }
