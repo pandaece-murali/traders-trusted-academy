@@ -1,5 +1,7 @@
 import Image from "next/image";
 import ScheduleSection from "./schedule-section";
+import RiskCardStack from "./risk-card-stack";
+import FAQItem from "./faq-item";
 
 const riskPoints = [
   {
@@ -22,18 +24,58 @@ const riskPoints = [
     description:
       "Historical strategy performance or case study reviews shown in class do not guarantee future market behavior. Market dynamics shift over time.",
   },
+  {
+    title: "Defined Risk Still Involves Loss",
+    description:
+      "Defined-risk spreads cap the maximum loss, but a trade can still lose its full defined risk. Position sizing and exit rules remain essential.",
+  },
 ];
 
 const questions = [
-  "Is this program suitable for complete beginners?",
-  "What exactly will I learn in this program?",
-  "How much time do I need to dedicate weekly?",
-  "Is this financial advice or a trade recommendation service?",
-  "Are market returns guaranteed?",
-  "What risks are involved in options selling?",
-  "Do I need previous options trading experience?",
-  "How does mentorship and support work?",
-  "What learning material is included?",
+  {
+    question: "Is this program suitable for complete beginners?",
+    answer: "Yes. While having basic familiarity with stock markets helps, Module 01 begins with core options mechanics, terminologies, and foundational concepts before advancing to spread building.",
+  },
+  {
+    question: "What exactly will I learn in this program?",
+    answer: "You will learn defined-risk option selling strategies (Credit Spreads, Iron Condors), implied volatility evaluation, strike selection using statistical probability, portfolio hedging, position sizing, and trade adjustment rules.",
+  },
+  {
+    question: "How much time do I need to dedicate weekly?",
+    answer: "The program is designed for working professionals. We recommend 3–4 hours per week for course video modules and 1.5 hours on weekends for live interactive reviews.",
+  },
+  {
+    question: "Is this financial advice or a trade recommendation service?",
+    answer: "No. We are strictly an educational institution. We do not provide buy/sell tips, advisory signals, or managed account services. We teach independent decision-making skills.",
+  },
+  {
+    question: "Are market returns guaranteed?",
+    answer: "Absolutely not. Market returns can never be guaranteed. Anyone offering guarantees in options trading is engaging in misrepresentation.",
+  },
+  {
+    question: "What risks are involved in options selling?",
+    answer: "Unhedged option selling exposes traders to unlimited risk. However, our program focuses exclusively on defined-risk spread structures where maximum loss is known and capped prior to trade entry.",
+  },
+  {
+    question: "Do I need previous options trading experience?",
+    answer: "No prior options trading experience is required. However, having a demat account and basic knowledge of equity markets will accelerate your progress.",
+  },
+  {
+    question: "How does mentorship and support work?",
+    answer: "Students get access to weekly live Q&A webinars, trade log reviews, and a dedicated student portal for submitting market analysis for mentor feedback.",
+  },
+  {
+    question: "What learning material is included?",
+    answer: "Includes lifetime access to structured video modules, PDF rule sheets, position sizing Excel calculators, risk management templates, and case study archives.",
+  },
+];
+
+const academyVideos = [
+  { id: "v_OQFCM7O88", title: "Options education video 1" },
+  { id: "FwkMHuhBOnw", title: "Options education video 2" },
+  { id: "tubPq3XGTcY", title: "Options education video 3" },
+  { id: "OIwG_3SXdN8", title: "Options education video 4" },
+  { id: "eHHu-9W9b-0", title: "Options education video 5" },
 ];
 
 export default function JourneySections() {
@@ -48,6 +90,20 @@ export default function JourneySections() {
             <p>Short-form education. Real market breakdowns. No hype — just structured learning in 60 seconds or less.</p>
           </div>
         </div>
+        <div className="journey-inner video-grid" aria-label="Options education videos">
+          {academyVideos.map((video) => (
+            <article className="video-card" key={video.id}>
+              <iframe
+                src={`https://www.youtube.com/embed/${video.id}?modestbranding=1&rel=0&controls=1`}
+                title={video.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </article>
+          ))}
+        </div>
       </section>
 
       <ScheduleSection />
@@ -59,22 +115,14 @@ export default function JourneySections() {
             <h2 id="transparency-title">Let&apos;s Talk About Risk Honestly.</h2>
             <p>We believe in full transparency. Financial education should empower you with realistic expectations rather than dangerous promises.</p>
           </header>
-          <div className="risk-grid">
-            {riskPoints.map((point, index) => (
-              <article className="risk-card" key={point.title}>
-                <span className="risk-number">0{index + 1}</span>
-                <h3>{point.title}</h3>
-                <p>{point.description}</p>
-              </article>
-            ))}
-          </div>
+          <RiskCardStack cards={riskPoints} />
         </div>
       </section>
 
       <section className="instructor-section" id="meet-bharat" aria-labelledby="instructor-title">
         <div className="journey-inner instructor-layout">
           <div className="instructor-image-wrap">
-            <Image src="/instructor.png" alt="Bharat Sharma speaking at an academy event" width={609} height={813} sizes="(max-width: 760px) 80vw, 40vw" />
+            <Image src="/bharat-instructor.png" alt="Bharat Sharma speaking at a podium" width={476} height={636} sizes="(max-width: 760px) 80vw, 40vw" />
             <span className="instructor-image-label">BHARAT SHARMA <i /> FOUNDER &amp; MENTOR</span>
           </div>
           <div className="instructor-copy">
@@ -102,10 +150,8 @@ export default function JourneySections() {
             <p>Everything you need to know about our program before deciding to enroll.</p>
           </header>
           <div className="question-grid">
-            {questions.map((question, index) => (
-              <article className="question-card" key={question}>
-                <span>0{index + 1}</span><h3>{question}</h3>
-              </article>
+            {questions.map((item, index) => (
+              <FAQItem key={item.question} number={`0${index + 1}`} question={item.question} answer={item.answer} />
             ))}
           </div>
         </div>
@@ -129,7 +175,7 @@ export default function JourneySections() {
         <div className="journey-inner">
           <div className="footer-main-grid">
             <div className="footer-brand-block">
-              <a className="brand footer-brand" href="#top"><span className="brand-mark" aria-hidden="true">T</span><span className="brand-name">TRADERS TRUSTED<small>ACADEMY</small></span></a>
+              <a className="brand footer-brand" href="#top" aria-label="Traders Trusted Academy home"><Image className="brand-logo brand-logo-footer" src="/traders-trusted-logo.png" alt="Traders Trusted Academy" width={967} height={594} /></a>
               <p>India&apos;s premier mentorship institute for institutional option selling, non-directional hedging, and quantitative risk management. Built for disciplined working professionals and serious traders.</p>
               <div className="footer-rating"><span aria-label="5 stars">★★★★★</span><strong>4.9/5</strong><i />2,500+ Alumni Mentored</div>
             </div>

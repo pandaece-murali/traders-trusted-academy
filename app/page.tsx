@@ -17,8 +17,7 @@ export default function Home() {
         <section className="hero-card" aria-labelledby="hero-title">
         <header className="site-header">
           <a className="brand" href="#top" aria-label="Traders Trusted Academy home">
-            <span className="brand-mark" aria-hidden="true">T</span>
-            <span className="brand-name">TRADERS TRUSTED<small>ACADEMY</small></span>
+            <Image className="brand-logo brand-logo-header" src="/traders-trusted-logo.png" alt="Traders Trusted Academy" width={967} height={594} priority />
           </a>
           <nav className="main-nav" aria-label="Main navigation">
             <a href="#top">Home</a>

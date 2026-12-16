@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
 
 const modules = [
   {
@@ -82,6 +82,21 @@ export default function SyllabusSection() {
   const scrollspyList = useRef<HTMLOListElement>(null);
   const clickLock = useRef<number | null>(null);
   const [activeModule, setActiveModule] = useState(0);
+  const [leadFormOpen, setLeadFormOpen] = useState(false);
+
+  useEffect(() => {
+    if (!leadFormOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLeadFormOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [leadFormOpen]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -159,6 +174,22 @@ export default function SyllabusSection() {
     window.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
   };
 
+  const requestSyllabus = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") ?? "");
+    const phone = String(formData.get("phone") ?? "");
+    const experience = String(formData.get("experience") ?? "");
+    const message = `Hi, I would like the detailed options syllabus and a callback.\nName: ${name}\nPhone: ${phone}\nTrading experience: ${experience}`;
+    window.open(`https://wa.me/919559421062?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+
+    const download = document.createElement("a");
+    download.href = "/options-selling-program-syllabus.pdf";
+    download.download = "options-selling-program-syllabus.pdf";
+    download.click();
+    setLeadFormOpen(false);
+  };
+
   return (
     <section className="syllabus-section" id="curriculum" ref={sectionRef} aria-labelledby="syllabus-title">
       <div className="syllabus-inner">
@@ -203,9 +234,33 @@ export default function SyllabusSection() {
 
         <div className="syllabus-download">
           <div className="download-copy"><span className="download-mark" aria-hidden="true">↓</span><span><strong>Explore the complete curriculum</strong><small>Keep the 8-module program outline for reference.</small></span></div>
-          <a className="download-button" href="/options-selling-program-syllabus.pdf" download>Download detailed syllabus PDF <span aria-hidden="true">↗</span></a>
+          <button className="download-button" type="button" onClick={() => setLeadFormOpen(true)}>Download detailed syllabus PDF <span aria-hidden="true">&#8599;</span></button>
         </div>
       </div>
+
+      {leadFormOpen && (
+        <div className="lead-modal-backdrop" onClick={() => setLeadFormOpen(false)}>
+          <section className="lead-modal" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title" onClick={(event) => event.stopPropagation()}>
+            <button className="lead-modal-close" type="button" aria-label="Close form" onClick={() => setLeadFormOpen(false)}>&times;</button>
+            <span className="lead-modal-mark" aria-hidden="true">+</span>
+            <h2 id="lead-modal-title">Explore Program &amp; Curriculum</h2>
+            <p className="lead-modal-intro">Receive the detailed syllabus brochure and talk to our admissions counselor.</p>
+            <form className="lead-form" onSubmit={requestSyllabus}>
+              <label>Full Name<input name="name" type="text" placeholder="e.g. Ramesh Kumar" autoComplete="name" autoFocus required /></label>
+              <label>Phone / WhatsApp Number<input name="phone" type="tel" placeholder="98765 43210" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{10,}" required /></label>
+              <label>Trading Experience Level
+                <select name="experience" defaultValue="Beginner (0–1 years)">
+                  <option>Beginner (0–1 years)</option>
+                  <option>Intermediate (1–3 years)</option>
+                  <option>Experienced (3+ years)</option>
+                </select>
+              </label>
+              <button className="lead-submit" type="submit">Request syllabus &amp; call back</button>
+              <p className="lead-form-note">This opens a WhatsApp message for you to review and send. No high-pressure sales calls.</p>
+            </form>
+          </section>
+        </div>
+      )}
     </section>
   );
 }

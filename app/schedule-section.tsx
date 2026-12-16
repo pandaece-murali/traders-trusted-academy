@@ -45,7 +45,7 @@ export default function ScheduleSection() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
         if (visibleItems[0]) {
-          setActiveIndex(Number(visibleItems[0].target.dataset.index));
+          setActiveIndex(Number((visibleItems[0].target as HTMLElement).dataset.index));
         }
       },
       { rootMargin: "-35% 0px -40% 0px", threshold: [0, 0.25, 0.5, 0.75] },

@@ -1,19 +1,32 @@
+import LearningCard from "./learning-card";
+
 const learningPoints = [
   {
     title: "Live Case Studies & Past Trade Reviews",
     description:
       "Analyze how real options positions behaved during high volatility and gap days.",
+    image: "/learning/case-studies.svg",
+    imageAlt: "Illustration of a trader reviewing market charts and data",
   },
   {
     title: "Adjustment Decision Trees",
     description:
       "Learn exactly when to roll, adjust, or close a position without guesswork.",
+    image: "/learning/adjustment-decisions.svg",
+    imageAlt: "Illustration of a trader studying strategy outcomes",
   },
   {
     title: "Journaling & Feedback Loops",
     description:
       "Submit your trade logic for constructive mentor review and refinement.",
+    image: "/learning/trade-journal.svg",
+    imageAlt: "Illustration of a checked trading journal and checklist",
   },
+];
+
+const learningVideos = [
+  { id: "v_OQFCM7O88", title: "Classroom session with students" },
+  { id: "FwkMHuhBOnw", title: "Live market practical session" },
 ];
 
 export default function LearningSection() {
@@ -26,13 +39,25 @@ export default function LearningSection() {
           <p>Understand how professional decision-making is structured — from initial market volatility analysis and strategy selection to systematic risk management and trade review.</p>
         </header>
 
-        <div className="learning-grid">
-          {learningPoints.map((point) => (
-            <article className="learning-card" key={point.title}>
-              <span className="learning-check" aria-hidden="true">✓</span>
-              <h3>{point.title}</h3>
-              <p>{point.description}</p>
+        <div className="learning-video-grid" aria-label="Learning experience videos">
+          {learningVideos.map((video) => (
+            <article className="learning-video-card" key={video.id}>
+              <iframe
+                src={`https://www.youtube.com/embed/${video.id}?modestbranding=1&rel=0&controls=1`}
+                title={video.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+              <h3>{video.title}</h3>
             </article>
+          ))}
+        </div>
+
+        <div className="learning-grid">
+          {learningPoints.map((point, index) => (
+            <LearningCard key={point.title} {...point} index={index} />
           ))}
         </div>
 
