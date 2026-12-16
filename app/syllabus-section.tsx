@@ -101,6 +101,10 @@ export default function SyllabusSection() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+    const title = section.querySelector<HTMLElement>("#syllabus-title");
+    const heading = section.querySelector<HTMLElement>(".syllabus-heading");
+    let startTitleSize = title ? Number.parseFloat(getComputedStyle(title).fontSize) : 60;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
     const updateActiveModule = () => {
@@ -108,6 +112,12 @@ export default function SyllabusSection() {
       const bounds = section.getBoundingClientRect();
       const scrollDistance = Math.max(1, section.offsetHeight - window.innerHeight);
       const progress = Math.max(0, Math.min(1, -bounds.top / scrollDistance));
+      const coverProgress = motionPreference.matches ? (progress >= 0.5 ? 1 : 0) : progress;
+      const endTitleSize = window.innerWidth <= 680 ? 19 : 24;
+      section.style.setProperty("--cover-title-size", `${startTitleSize + (endTitleSize - startTitleSize) * coverProgress}px`);
+      section.style.setProperty("--cover-details-opacity", String(1 - coverProgress));
+      section.style.setProperty("--cover-author-opacity", String(Math.max(0, Math.min(1, (coverProgress - 0.72) / 0.28))));
+      heading?.classList.toggle("is-cover-collapsed", coverProgress >= 0.92);
       const nextModule = Math.min(modules.length - 1, Math.floor(progress * modules.length));
 
       if (clickLock.current !== null) {
@@ -126,14 +136,23 @@ export default function SyllabusSection() {
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(updateActiveModule);
     };
+    const onResize = () => {
+      if (title) {
+        section.style.removeProperty("--cover-title-size");
+        startTitleSize = Number.parseFloat(getComputedStyle(title).fontSize);
+      }
+      onScroll();
+    };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
+    motionPreference.addEventListener("change", onScroll);
     updateActiveModule();
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
+      motionPreference.removeEventListener("change", onScroll);
     };
   }, []);
 
@@ -195,8 +214,10 @@ export default function SyllabusSection() {
       <div className="syllabus-inner">
         <header className="syllabus-heading">
           <span className="syllabus-eyebrow"><span /> THE SYLLABUS</span>
-          <h2 id="syllabus-title">Inside the Professional<br className="syllabus-break" /> Option Selling Program</h2>
+          <h2 id="syllabus-title">Inside the <span className="content-highlight content-highlight--gold">Professional</span><br className="syllabus-break" /> Option Selling Program</h2>
           <p>A structured 8-module curriculum engineered to turn complex options concepts into actionable, high-probability frameworks.</p>
+          <div className="syllabus-cover-meta"><span>PROGRAM YEAR · 2026</span><span>BY TRADERS TRUSTED ACADEMY</span></div>
+          <span className="syllabus-author-badge" aria-hidden="true"><b>TTA</b><span>TRADERS TRUSTED ACADEMY</span></span>
         </header>
 
         <div className="syllabus-body">
@@ -233,6 +254,8 @@ export default function SyllabusSection() {
         </div>
 
         <div className="syllabus-download">
+          <span className="rainbow-border-glow" aria-hidden="true" />
+          <span className="rainbow-border-spin" aria-hidden="true" />
           <div className="download-copy"><span className="download-mark" aria-hidden="true">↓</span><span><strong>Explore the complete curriculum</strong><small>Keep the 8-module program outline for reference.</small></span></div>
           <button className="download-button" type="button" onClick={() => setLeadFormOpen(true)}>Download detailed syllabus PDF <span aria-hidden="true">&#8599;</span></button>
         </div>
@@ -246,8 +269,8 @@ export default function SyllabusSection() {
             <h2 id="lead-modal-title">Explore Program &amp; Curriculum</h2>
             <p className="lead-modal-intro">Receive the detailed syllabus brochure and talk to our admissions counselor.</p>
             <form className="lead-form" onSubmit={requestSyllabus}>
-              <label>Full Name<input name="name" type="text" placeholder="e.g. Ramesh Kumar" autoComplete="name" autoFocus required /></label>
-              <label>Phone / WhatsApp Number<input name="phone" type="tel" placeholder="98765 43210" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{10,}" required /></label>
+              <label className="lead-field"><span className="lead-field-label">Full Name <span className="required-mark" aria-hidden="true">*</span></span><span className="lead-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.5-3.5 3-5.5 7-5.5s6.5 2 7 5.5" /></svg><input name="name" type="text" placeholder="e.g. Ramesh Kumar" autoComplete="name" autoFocus required /></span></label>
+              <label className="lead-field"><span className="lead-field-label">Phone / WhatsApp Number <span className="required-mark" aria-hidden="true">*</span></span><span className="lead-control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 10 3l2 4.5-2 1.7a15 15 0 0 0 4.8 4.8l1.7-2L21 14l-.5 3c-.2 1.1-1.2 2-2.4 2A15.5 15.5 0 0 1 5 5.9c0-1.2.9-2.2 2-2.4Z" /></svg><input name="phone" type="tel" placeholder="98765 43210" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{10,}" required /></span></label>
               <label>Trading Experience Level
                 <select name="experience" defaultValue="Beginner (0–1 years)">
                   <option>Beginner (0–1 years)</option>

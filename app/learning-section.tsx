@@ -3,6 +3,8 @@ import LearningCard from "./learning-card";
 const learningPoints = [
   {
     title: "Live Case Studies & Past Trade Reviews",
+    highlightedPhrase: "Case Studies",
+    accent: "mint",
     description:
       "Analyze how real options positions behaved during high volatility and gap days.",
     image: "/learning/case-studies.svg",
@@ -10,6 +12,8 @@ const learningPoints = [
   },
   {
     title: "Adjustment Decision Trees",
+    highlightedPhrase: "Decision Trees",
+    accent: "gold",
     description:
       "Learn exactly when to roll, adjust, or close a position without guesswork.",
     image: "/learning/adjustment-decisions.svg",
@@ -17,12 +21,14 @@ const learningPoints = [
   },
   {
     title: "Journaling & Feedback Loops",
+    highlightedPhrase: "Feedback Loops",
+    accent: "coral",
     description:
       "Submit your trade logic for constructive mentor review and refinement.",
     image: "/learning/trade-journal.svg",
     imageAlt: "Illustration of a checked trading journal and checklist",
   },
-];
+] as const;
 
 const learningVideos = [
   { id: "v_OQFCM7O88", title: "Classroom session with students" },
@@ -34,31 +40,35 @@ export default function LearningSection() {
     <section className="learning-section" aria-labelledby="learning-title">
       <div className="learning-inner">
         <header className="learning-heading">
-          <span className="learning-eyebrow"><span /> THE LEARNING EXPERIENCE</span>
-          <h2 id="learning-title">Learn From the Process<br />Behind the Trade</h2>
+          <div className="learning-heading-copy">
+            <span className="learning-eyebrow"><span /> THE LEARNING EXPERIENCE</span>
+            <h2 id="learning-title">Learn From the <span className="content-highlight content-highlight--mint">Process</span><br />Behind the Trade</h2>
+          </div>
           <p>Understand how professional decision-making is structured — from initial market volatility analysis and strategy selection to systematic risk management and trade review.</p>
         </header>
 
-        <div className="learning-video-grid" aria-label="Learning experience videos">
-          {learningVideos.map((video) => (
-            <article className="learning-video-card" key={video.id}>
-              <iframe
-                src={`https://www.youtube.com/embed/${video.id}?modestbranding=1&rel=0&controls=1`}
-                title={video.title}
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-              <h3>{video.title}</h3>
-            </article>
-          ))}
-        </div>
+        <div className="learning-content-grid">
+          <div className="learning-video-grid" aria-label="Learning experience videos">
+            {learningVideos.map((video) => (
+              <article className="learning-video-card" key={video.id}>
+                <iframe
+                  src={`https://www.youtube.com/embed/${video.id}?modestbranding=1&rel=0&controls=1`}
+                  title={video.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+                <h3>{video.title}</h3>
+              </article>
+            ))}
+          </div>
 
-        <div className="learning-grid">
-          {learningPoints.map((point, index) => (
-            <LearningCard key={point.title} {...point} index={index} />
-          ))}
+          <div className="learning-grid">
+            {learningPoints.map((point, index) => (
+              <LearningCard key={point.title} {...point} index={index} />
+            ))}
+          </div>
         </div>
 
         <aside className="educational-notice">

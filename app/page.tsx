@@ -1,8 +1,11 @@
 import Image from "next/image";
 import AcademyGallerySection from "./academy-gallery-section";
+import HighlightReveal from "./highlight-reveal";
+import IconEntrance from "./icon-entrance";
 import JourneySections from "./journey-sections";
 import LearningSection from "./learning-section";
 import PhilosophySection from "./philosophy-section";
+import PressRipple from "./press-ripple";
 import RealitySection from "./reality-section";
 import SyllabusSection from "./syllabus-section";
 
@@ -31,7 +34,7 @@ export default function Home() {
         <div className="hero-content" id="top">
           <div className="hero-copy">
             <div className="admission"><span className="live-dot" /> Admission Open <i /> Limited Seats Left</div>
-            <h1 id="hero-title">Learn Options<br />With a <em>System</em> —<br />Not Guesswork.</h1>
+            <h1 id="hero-title">Learn Options<br />With a <em className="content-highlight content-highlight--mint">System</em> —<br />Not Guesswork.</h1>
             <p className="hero-description">
               Understand hedging, probability, position sizing and risk management through a structured approach to options education — designed for working professionals who value discipline over hype.
             </p>
@@ -80,6 +83,9 @@ export default function Home() {
       <LearningSection />
       <AcademyGallerySection />
       <JourneySections />
+      <HighlightReveal />
+      <IconEntrance />
+      <PressRipple />
     </>
   );
 }

@@ -156,7 +156,7 @@ export default function RealitySection() {
         <div className="reality-content">
           <header className="reality-heading">
             <span className="section-eyebrow"><span /> REALITY OF TRADING</span>
-            <h2 id="reality-title">The Problem Isn&apos;t Always the Market.<br /><em>Sometimes It&apos;s the Way We Approach It.</em></h2>
+            <h2 id="reality-title">The Problem Isn&apos;t Always the Market.<br /><em className="content-highlight content-highlight--mint">Sometimes It&apos;s the Way We Approach It.</em></h2>
             <p>Most working professionals struggle in options not due to lack of intelligence, but due to fragmented information and emotional execution.</p>
           </header>
           <div className="reality-cards">

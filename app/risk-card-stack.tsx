@@ -44,7 +44,7 @@ export default function RiskCardStack({ cards }: { cards: RiskCard[] }) {
           style={{ "--stack-offset": `${index * 18}px`, "--stack-index": index } as CSSProperties}
         >
           <span className="risk-number">0{index + 1}</span>
-          <h3>{card.title}</h3>
+          <h3><span className="risk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 21 19H3L12 3Z" /><path d="M12 9v4m0 3h.01" /></svg></span>{card.title}</h3>
           <p>{card.description}</p>
         </article>
       ))}

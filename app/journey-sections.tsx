@@ -71,26 +71,24 @@ const questions = [
 ];
 
 const academyVideos = [
-  { id: "v_OQFCM7O88", title: "Options education video 1" },
-  { id: "FwkMHuhBOnw", title: "Options education video 2" },
-  { id: "tubPq3XGTcY", title: "Options education video 3" },
-  { id: "OIwG_3SXdN8", title: "Options education video 4" },
-  { id: "eHHu-9W9b-0", title: "Options education video 5" },
+  { id: "tubPq3XGTcY", title: "Age 16: Shubham’s Options Hedging Feedback", highlight: "Shubham’s", accent: "mint" },
+  { id: "OIwG_3SXdN8", title: "Neha’s Options Hedging Course Feedback", highlight: "Neha’s", accent: "coral" },
+  { id: "eHHu-9W9b-0", title: "Mahesh’s Options Hedging Feedback", highlight: "Mahesh’s", accent: "gold" },
 ];
 
 export default function JourneySections() {
   return (
     <>
       <section className="shorts-section" id="case-study-reels" aria-labelledby="shorts-title">
-        <div className="journey-inner shorts-layout">
-          <div className="shorts-emblem" aria-hidden="true"><span>▶</span><small>SHORTS</small></div>
+        <header className="journey-inner shorts-heading">
           <div className="shorts-copy">
             <span className="journey-eyebrow"><span /> FOLLOW OUR JOURNEY</span>
-            <h2 id="shorts-title">Daily Insights on YouTube Shorts</h2>
+            <h2 id="shorts-title">Daily Insights on <span className="content-highlight content-highlight--coral">YouTube Shorts</span></h2>
             <p>Short-form education. Real market breakdowns. No hype — just structured learning in 60 seconds or less.</p>
           </div>
-        </div>
-        <div className="journey-inner video-grid" aria-label="Options education videos">
+          <span className="shorts-section-mark" aria-hidden="true">SHORTS <b>↗</b></span>
+        </header>
+        <div className="journey-inner video-grid" aria-label="Options education student stories">
           {academyVideos.map((video) => (
             <article className="video-card" key={video.id}>
               <iframe
@@ -101,6 +99,10 @@ export default function JourneySections() {
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
               />
+              <div className="video-card-caption">
+                <span>STUDENT STORY</span>
+                <h3>{video.title.slice(0, video.title.indexOf(video.highlight))}<span className={`content-highlight content-highlight--${video.accent}`}>{video.highlight}</span>{video.title.slice(video.title.indexOf(video.highlight) + video.highlight.length)}</h3>
+              </div>
             </article>
           ))}
         </div>
@@ -112,7 +114,7 @@ export default function JourneySections() {
         <div className="journey-inner">
           <header className="journey-heading transparency-heading">
             <span className="journey-eyebrow"><span /> RADICAL TRANSPARENCY</span>
-            <h2 id="transparency-title">Let&apos;s Talk About Risk Honestly.</h2>
+            <h2 id="transparency-title">Let&apos;s Talk About <span className="content-highlight content-highlight--gold">Risk Honestly.</span></h2>
             <p>We believe in full transparency. Financial education should empower you with realistic expectations rather than dangerous promises.</p>
           </header>
           <RiskCardStack cards={riskPoints} />
@@ -146,7 +148,7 @@ export default function JourneySections() {
         <div className="journey-inner">
           <header className="journey-heading">
             <span className="journey-eyebrow"><span /> TRANSPARENT ANSWERS</span>
-            <h2 id="faq-title">Frequently Asked Questions</h2>
+            <h2 id="faq-title">Frequently Asked <span className="content-highlight content-highlight--gold">Questions</span></h2>
             <p>Everything you need to know about our program before deciding to enroll.</p>
           </header>
           <div className="question-grid">
@@ -161,7 +163,7 @@ export default function JourneySections() {
         <div className="next-step-orbit" aria-hidden="true" />
         <div className="journey-inner next-step-inner">
           <span className="journey-eyebrow"><span /> TAKE THE NEXT STEP</span>
-          <h2 id="next-step-title">Build Understanding Before Taking Decisions.</h2>
+          <h2 id="next-step-title">Build Understanding Before <span className="content-highlight content-highlight--mint">Taking Decisions.</span></h2>
           <p>Explore the curriculum, understand the methodology, and decide whether the program is right for your learning goals.</p>
           <div className="next-step-actions">
             <a href="#curriculum">Explore program <span aria-hidden="true">↗</span></a>

@@ -1,3 +1,5 @@
+import ShimmerImage from "./shimmer-image";
+
 const academyMoments = [
   { title: "Workshop session", src: "https://traderstrustedacademy.org/main1.png" },
   { title: "Trading setup", src: "https://traderstrustedacademy.org/2nd.png" },
@@ -12,15 +14,17 @@ export default function AcademyGallerySection() {
     <section className="academy-gallery" aria-labelledby="academy-gallery-title">
       <div className="academy-gallery-inner">
         <header className="academy-gallery-heading">
-          <span className="academy-gallery-eyebrow"><span /> INSIDE THE ACADEMY</span>
-          <h2 id="academy-gallery-title">Moments From Our Learning Community</h2>
+          <div className="academy-gallery-heading-copy">
+            <span className="academy-gallery-eyebrow"><span /> INSIDE THE ACADEMY</span>
+            <h2 id="academy-gallery-title">Moments From Our <span className="content-highlight content-highlight--blue">Learning Community</span></h2>
+          </div>
           <p>A glimpse into the workshops, mentorship sessions, and professional gatherings that define the Traders Trusted experience.</p>
         </header>
 
         <div className="academy-gallery-grid">
           {academyMoments.map((moment) => (
             <figure className="academy-moment" key={moment.src}>
-              <img src={moment.src} alt={moment.title} loading="lazy" decoding="async" />
+              <ShimmerImage src={moment.src} alt={moment.title} />
               <figcaption><span>{moment.title}</span><span className="gallery-arrow" aria-hidden="true">↗</span></figcaption>
             </figure>
           ))}

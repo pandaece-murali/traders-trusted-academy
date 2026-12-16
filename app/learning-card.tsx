@@ -8,11 +8,17 @@ type LearningCardProps = {
   image: string;
   imageAlt: string;
   index: number;
+  highlightedPhrase: string;
+  accent: "mint" | "gold" | "coral";
 };
 
-export default function LearningCard({ title, description, image, imageAlt, index }: LearningCardProps) {
+export default function LearningCard({ title, description, image, imageAlt, index, highlightedPhrase, accent }: LearningCardProps) {
   const sceneRef = useRef<HTMLDivElement>(null);
   const [flipped, setFlipped] = useState(index === 0);
+  const highlightAt = title.indexOf(highlightedPhrase);
+  const highlightedTitle = highlightAt < 0
+    ? title
+    : <>{title.slice(0, highlightAt)}<span className={`content-highlight content-highlight--${accent}`}>{highlightedPhrase}</span>{title.slice(highlightAt + highlightedPhrase.length)}</>;
 
   useEffect(() => {
     const scene = sceneRef.current;
@@ -72,14 +78,14 @@ export default function LearningCard({ title, description, image, imageAlt, inde
           <span className="learning-card-face learning-card-front" aria-hidden={flipped}>
             <span className="learning-check" aria-hidden="true">&#10003;</span>
             <span className="learning-card-front-copy">
-              <span className="learning-card-title">{title}</span>
+              <span className="learning-card-title">{highlightedTitle}</span>
               <span className="learning-card-description">{description}</span>
             </span>
             <span className="learning-flip-hint">Scroll or click to explore <span aria-hidden="true">&#8635;</span></span>
           </span>
           <span className="learning-card-face learning-card-back" aria-hidden={!flipped}>
             <img src={image} alt={imageAlt} loading="lazy" />
-            <span className="learning-card-back-title">{title}</span>
+            <span className="learning-card-back-title">{highlightedTitle}</span>
             <span className="learning-flip-hint">Keep scrolling or click to return <span aria-hidden="true">&#8635;</span></span>
           </span>
         </button>

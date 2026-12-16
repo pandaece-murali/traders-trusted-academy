@@ -60,7 +60,7 @@ export default function ScheduleSection() {
       <div className="journey-inner schedule-layout">
         <header className="journey-heading schedule-intro">
           <span className="journey-eyebrow"><span /> BUILT FOR YOUR SCHEDULE</span>
-          <h2 id="schedule-title">Designed Around Real Life — Not Screen Time</h2>
+          <h2 id="schedule-title">Designed Around <span className="content-highlight content-highlight--mint">Real Life</span> — Not Screen Time</h2>
           <p>Options education should complement your career and personal life, not demand 6 hours of daily chart watching.</p>
           <span className="schedule-progress" aria-live="polite">
             <span>{String(activeIndex + 1).padStart(2, "0")}</span> / {String(schedule.length).padStart(2, "0")} &nbsp; WEEKLY RHYTHM
