@@ -6,6 +6,10 @@ const schedule = [
   {
     time: "MONDAY (30 MIN)",
     title: "Review & Plan",
+<<<<<<< HEAD
+=======
+    emphasis: "implied volatility rank",
+>>>>>>> ccbd970 (Initial commit)
     description:
       "Analyze market implied volatility rank, calculate expected ranges, and prepare potential credit spread levels.",
     note: "Pre-market / After office",
@@ -13,6 +17,10 @@ const schedule = [
   {
     time: "TUE–WED (15 MIN)",
     title: "Monitor & Learn",
+<<<<<<< HEAD
+=======
+    emphasis: "delta health and time decay progression",
+>>>>>>> ccbd970 (Initial commit)
     description:
       "Quick check on delta health and time decay progression during designated non-working intervals.",
     note: "Passive theta decay",
@@ -20,6 +28,10 @@ const schedule = [
   {
     time: "THURSDAY (30 MIN)",
     title: "Manage & Execute",
+<<<<<<< HEAD
+=======
+    emphasis: "pre-planned rules",
+>>>>>>> ccbd970 (Initial commit)
     description:
       "Execute pre-planned rules for profit taking or position adjustments according to your risk framework.",
     note: "Rule-based management",
@@ -27,12 +39,38 @@ const schedule = [
   {
     time: "WEEKEND (1–2 HRS)",
     title: "Reflect & Improve",
+<<<<<<< HEAD
+=======
+    emphasis: "journal trade logic",
+>>>>>>> ccbd970 (Initial commit)
     description:
       "Attend live interactive review sessions, journal trade logic, and participate in community Q&A.",
     note: "Structured learning",
   },
 ];
 
+<<<<<<< HEAD
+=======
+function ScheduleIcon({ index }: { index: number }) {
+  const common = {
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...common}>
+      {index === 0 && <><rect x="3.5" y="5" width="17" height="16" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 10h17M7.5 14h3M7.5 17h6" /></>}
+      {index === 1 && <><path d="M4 19V5M4 19h17" /><path d="m7 15 4-4 3 2 6-7" /><path d="M16 6h4v4" /></>}
+      {index === 2 && <><circle cx="12" cy="12" r="8.5" /><path d="m8 12 2.5 2.5L16.5 9M12 3.5V2M20.5 12H22" /></>}
+      {index === 3 && <><rect x="5" y="3.5" width="14" height="17" rx="2" /><path d="M9 8h6M9 12h6M9 16h3M7 3.5v-1M17 3.5v-1" /></>}
+    </svg>
+  );
+}
+
+>>>>>>> ccbd970 (Initial commit)
 export default function ScheduleSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -75,9 +113,16 @@ export default function ScheduleSection() {
             >
               <div className="schedule-marker"><span>0{index + 1}</span></div>
               <div className="schedule-copy">
+<<<<<<< HEAD
                 <span className="schedule-time">{item.time}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
+=======
+                <span className="schedule-icon"><ScheduleIcon index={index} /></span>
+                <span className="schedule-time">{item.time}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description.split(item.emphasis)[0]}<strong>{item.emphasis}</strong>{item.description.split(item.emphasis)[1]}</p>
+>>>>>>> ccbd970 (Initial commit)
                 <small>{item.note}</small>
               </div>
             </article>

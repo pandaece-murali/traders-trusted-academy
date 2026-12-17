@@ -75,7 +75,23 @@ export default function Home() {
           <span>HEDGING <b>·</b> PROBABILITY <b>·</b> RISK MANAGEMENT</span>
         </div>
         </section>
+<<<<<<< HEAD
         <div className="page-note" id="contact"><span className="note-star">✳</span> A more thoughtful way to learn options.</div>
+=======
+        <div className="page-note" id="contact">
+          <p className="sr-only">A more thoughtful way to learn options: risk first, process over prediction, structured learning.</p>
+          <div className="page-note-marquee" aria-hidden="true">
+            {[0, 1].map((copy) => (
+              <div className="page-note-group" key={copy}>
+                <span>A more thoughtful way to learn options</span>
+                <b>Risk first</b>
+                <span>Process over prediction</span>
+                <b>Structured learning</b>
+              </div>
+            ))}
+          </div>
+        </div>
+>>>>>>> ccbd970 (Initial commit)
       </main>
       <RealitySection />
       <PhilosophySection />
@@ -86,6 +102,16 @@ export default function Home() {
       <HighlightReveal />
       <IconEntrance />
       <PressRipple />
+<<<<<<< HEAD
+=======
+      <div className="bottom-pin-spacer" aria-hidden="true" />
+      <aside className="bottom-pin" aria-label="Academy curriculum">
+        <div className="bottom-pin-inner">
+          <span><strong>Risk-first options education</strong><small>Build a structured process before taking decisions.</small></span>
+          <a href="#curriculum">View curriculum <span aria-hidden="true">â†—</span></a>
+        </div>
+      </aside>
+>>>>>>> ccbd970 (Initial commit)
     </>
   );
 }
