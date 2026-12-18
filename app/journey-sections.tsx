@@ -166,7 +166,7 @@ export default function JourneySections() {
           <h2 id="next-step-title">Build Understanding Before <span className="content-highlight content-highlight--mint">Taking Decisions.</span></h2>
           <p>Explore the curriculum, understand the methodology, and decide whether the program is right for your learning goals.</p>
           <div className="next-step-actions">
-            <a href="#curriculum">Explore program <span aria-hidden="true">↗</span></a>
+            <a href="#syllabus-download">Explore program <span aria-hidden="true">↗</span></a>
             <a href="https://wa.me/919559421062" target="_blank" rel="noreferrer">Talk to the team <span aria-hidden="true">↗</span></a>
           </div>
           <small>Educational program · No guaranteed returns · Market risk applies</small>

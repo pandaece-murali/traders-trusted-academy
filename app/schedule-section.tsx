@@ -6,10 +6,7 @@ const schedule = [
   {
     time: "MONDAY (30 MIN)",
     title: "Review & Plan",
-<<<<<<< HEAD
-=======
     emphasis: "implied volatility rank",
->>>>>>> ccbd970 (Initial commit)
     description:
       "Analyze market implied volatility rank, calculate expected ranges, and prepare potential credit spread levels.",
     note: "Pre-market / After office",
@@ -17,10 +14,7 @@ const schedule = [
   {
     time: "TUE–WED (15 MIN)",
     title: "Monitor & Learn",
-<<<<<<< HEAD
-=======
     emphasis: "delta health and time decay progression",
->>>>>>> ccbd970 (Initial commit)
     description:
       "Quick check on delta health and time decay progression during designated non-working intervals.",
     note: "Passive theta decay",
@@ -28,10 +22,7 @@ const schedule = [
   {
     time: "THURSDAY (30 MIN)",
     title: "Manage & Execute",
-<<<<<<< HEAD
-=======
     emphasis: "pre-planned rules",
->>>>>>> ccbd970 (Initial commit)
     description:
       "Execute pre-planned rules for profit taking or position adjustments according to your risk framework.",
     note: "Rule-based management",
@@ -39,18 +30,13 @@ const schedule = [
   {
     time: "WEEKEND (1–2 HRS)",
     title: "Reflect & Improve",
-<<<<<<< HEAD
-=======
     emphasis: "journal trade logic",
->>>>>>> ccbd970 (Initial commit)
     description:
       "Attend live interactive review sessions, journal trade logic, and participate in community Q&A.",
     note: "Structured learning",
   },
 ];
 
-<<<<<<< HEAD
-=======
 function ScheduleIcon({ index }: { index: number }) {
   const common = {
     fill: "none",
@@ -70,7 +56,6 @@ function ScheduleIcon({ index }: { index: number }) {
   );
 }
 
->>>>>>> ccbd970 (Initial commit)
 export default function ScheduleSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -113,16 +98,10 @@ export default function ScheduleSection() {
             >
               <div className="schedule-marker"><span>0{index + 1}</span></div>
               <div className="schedule-copy">
-<<<<<<< HEAD
-                <span className="schedule-time">{item.time}</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-=======
                 <span className="schedule-icon"><ScheduleIcon index={index} /></span>
                 <span className="schedule-time">{item.time}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description.split(item.emphasis)[0]}<strong>{item.emphasis}</strong>{item.description.split(item.emphasis)[1]}</p>
->>>>>>> ccbd970 (Initial commit)
                 <small>{item.note}</small>
               </div>
             </article>

@@ -28,7 +28,7 @@ export default function Home() {
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </nav>
-          <a className="header-cta" href="#contact">Reserve your seat <span aria-hidden="true">↗</span></a>
+          <a className="header-cta" href="#syllabus-download">Reserve your seat <span aria-hidden="true">↗</span></a>
         </header>
 
         <div className="hero-content" id="top">
@@ -39,8 +39,8 @@ export default function Home() {
               Understand hedging, probability, position sizing and risk management through a structured approach to options education — designed for working professionals who value discipline over hype.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#contact">Reserve your seat <span aria-hidden="true">↗</span></a>
-              <a className="button button-secondary" href="#curriculum">View curriculum <span aria-hidden="true">↓</span></a>
+              <a className="button button-primary" href="#syllabus-download">Reserve your seat <span aria-hidden="true">↗</span></a>
+              <a className="button button-secondary" href="#syllabus-download">View curriculum <span aria-hidden="true">↓</span></a>
             </div>
             <div className="benefit-list" aria-label="Course highlights">
               {benefits.map((benefit, index) => (
@@ -75,9 +75,6 @@ export default function Home() {
           <span>HEDGING <b>·</b> PROBABILITY <b>·</b> RISK MANAGEMENT</span>
         </div>
         </section>
-<<<<<<< HEAD
-        <div className="page-note" id="contact"><span className="note-star">✳</span> A more thoughtful way to learn options.</div>
-=======
         <div className="page-note" id="contact">
           <p className="sr-only">A more thoughtful way to learn options: risk first, process over prediction, structured learning.</p>
           <div className="page-note-marquee" aria-hidden="true">
@@ -91,7 +88,6 @@ export default function Home() {
             ))}
           </div>
         </div>
->>>>>>> ccbd970 (Initial commit)
       </main>
       <RealitySection />
       <PhilosophySection />
@@ -102,16 +98,13 @@ export default function Home() {
       <HighlightReveal />
       <IconEntrance />
       <PressRipple />
-<<<<<<< HEAD
-=======
       <div className="bottom-pin-spacer" aria-hidden="true" />
       <aside className="bottom-pin" aria-label="Academy curriculum">
         <div className="bottom-pin-inner">
           <span><strong>Risk-first options education</strong><small>Build a structured process before taking decisions.</small></span>
-          <a href="#curriculum">View curriculum <span aria-hidden="true">â†—</span></a>
+          <a href="#syllabus-download">View curriculum <span aria-hidden="true">↗</span></a>
         </div>
       </aside>
->>>>>>> ccbd970 (Initial commit)
     </>
   );
 }

@@ -78,9 +78,9 @@ h1 em { color: #8ac8ff; font-style: normal; }
 .tag-icon { display: inline-block; }
 .is-rotated-in { animation: icon-rotate-in .72s cubic-bezier(.2,.8,.2,1.16) both; transform-origin: center; }
 @keyframes icon-rotate-in {
-  0% { opacity: 0; transform: rotate(0deg) scale(.28); }
-  72% { opacity: 1; transform: rotate(190deg) scale(1.12); }
-  100% { opacity: 1; transform: rotate(180deg) scale(1); }
+  0% { opacity: 0; transform: rotate(-90deg) scale(.28); }
+  72% { opacity: 1; transform: rotate(10deg) scale(1.12); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .content-highlight { background-image: none; transition: background-color .45s ease; }
@@ -341,7 +341,7 @@ h1 em { color: #8ac8ff; font-style: normal; }
 .download-button:hover { transform: translateY(-2px); background: #62e9d0; }
 .download-button span { font-size: 18.98px; }
 
-.lead-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(13,19,22,.62); backdrop-filter: blur(8px); animation: lead-backdrop-in .2s ease both; }
+.lead-modal-backdrop { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 16px; background: rgba(13,19,22,.62); backdrop-filter: blur(8px); animation: lead-backdrop-in .2s ease both; }
 .lead-modal { width: min(100%, 540px); max-height: min(760px, calc(100svh - 32px)); overflow-y: auto; position: relative; padding: 28px 32px 24px; border: 1px solid rgba(166,132,74,.18); border-radius: 8px; color: #231f19; background: linear-gradient(145deg, #fffefa, #f4f0e5); box-shadow: 0 24px 80px rgba(0,0,0,.35); animation: lead-modal-in .24s ease both; }
 .lead-modal-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; color: #5d5b55; background: transparent; font-size: 30.8px; line-height: 1; cursor: pointer; }
 .lead-modal-mark { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 20px; border-radius: 10px; color: #99620c; background: #f5e9cf; font-size: 28.6px; }
@@ -749,8 +749,6 @@ h1 em { color: #8ac8ff; font-style: normal; }
   .question-grid { grid-template-columns: 1fr; }
   .shorts-heading { align-items: flex-start; flex-direction: column; gap: 20px; }
 }
-<<<<<<< HEAD
-=======
 
 /* Blue and orange accents across the white section layouts. */
 :root { --accent-blue: #1769aa; --accent-orange: #ed7d24; }
@@ -1070,7 +1068,6 @@ body { font-size: 17px; }
   .instructor-copy > p,
   .next-step-inner > p { font-size: 16px; }
 }
->>>>>>> ccbd970 (Initial commit)
 @media (max-width: 580px) {
   .shorts-section { padding-top: 48px; padding-bottom: 48px; }
   .shorts-heading { margin-bottom: 23px; }
@@ -1199,8 +1196,6 @@ body { font-size: 17px; }
   .download-copy small { font-size: 15px; }
   .download-button { min-height: 54px; padding: 0 22px; font-size: 14.5px; }
 }
-<<<<<<< HEAD
-=======
 
 /* Keep every page section on the requested white background. */
 body,
@@ -2572,6 +2567,17 @@ body { width: 100%; max-width: 100%; overflow-x: hidden; }
 .academy-moment figcaption { padding-right: 18px; padding-left: 18px; }
 .bottom-pin-inner { min-height: 68px; padding-bottom: env(safe-area-inset-bottom, 0px); }
 .bottom-pin-spacer { height: 76px; }
+.learning-card-title .content-highlight--mint,
+.learning-card-title .content-highlight--mint.is-marked,
+.learning-card-back-title .content-highlight--mint,
+.learning-card-back-title .content-highlight--mint.is-marked { color: #078f7a; background-image: none; background-color: transparent; }
+.syllabus-download { border-left-color: #078f7a; }
+.syllabus-download { scroll-margin-top: 24px; scroll-margin-bottom: 100px; }
+.syllabus-download::before { background: linear-gradient(105deg, #f0fbf7 0%, #f6faff 72%, #fff8f1 100%); }
+.download-mark { background: linear-gradient(145deg, #0a9b78, #087c6d); box-shadow: 0 8px 18px rgba(8,143,122,.24); }
+.download-copy strong { color: #087c6d; }
+.download-button { background: linear-gradient(115deg, #078f7a, #11ad83); box-shadow: 0 12px 26px rgba(8,143,122,.25); }
+.download-button:hover { background: linear-gradient(115deg, #067867, #078f7a); box-shadow: 0 16px 32px rgba(8,143,122,.32); }
 @media (max-width: 680px) {
   .site-header { width: 100%; }
   .hero-content { gap: 18px; }
@@ -2596,4 +2602,3 @@ body { width: 100%; max-width: 100%; overflow-x: hidden; }
   .bottom-pin-inner { min-height: 62px; }
   .bottom-pin-spacer { height: 70px; }
 }
->>>>>>> ccbd970 (Initial commit)
