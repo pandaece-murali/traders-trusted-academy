@@ -169,10 +169,6 @@ export default function RealitySection() {
               </article>
             ))}
           </div>
-          <div className="scroll-progress" aria-hidden="true">
-            {concerns.map((_, index) => <span className={activeCard === index ? "is-current" : ""} key={index} />)}
-            <small>SCROLL TO EXPLORE</small>
-          </div>
         </div>
       </div>
     </section>

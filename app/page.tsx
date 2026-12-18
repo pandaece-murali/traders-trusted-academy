@@ -14,6 +14,18 @@ const benefits = ["Structured learning", "Risk-first mindset", "Practical educat
 export default function Home() {
   return (
     <>
+      <div className="top-learning-ticker" aria-label="Risk-first options education, hedging, probability, position sizing, and disciplined trading">
+        <div className="top-learning-ticker-track" aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <span className="top-learning-ticker-group" key={copy}>
+              <span>RISK-FIRST OPTIONS EDUCATION</span><b>✳</b>
+              <span>HEDGING &amp; PROBABILITY</span><b>✳</b>
+              <span>DISCIPLINED POSITION SIZING</span><b>✳</b>
+              <span>PROCESS OVER PREDICTION</span><b>✳</b>
+            </span>
+          ))}
+        </div>
+      </div>
       <main className="landing-shell">
         <div className="ambient ambient-top" aria-hidden="true" />
         <div className="ambient ambient-side" aria-hidden="true" />

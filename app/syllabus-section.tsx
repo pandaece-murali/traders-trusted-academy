@@ -145,7 +145,7 @@ export default function SyllabusSection() {
                   <span className="module-number">MODULE {module.number}</span>
                   <span className="module-icon" style={{ color: module.color }}><ModuleIcon name={module.icon} /></span>
                 </div>
-                <h3>{module.title}</h3>
+                <h3 style={{ color: module.color }}>{module.title}</h3>
                 <p>{module.description}</p>
               </article>
             ))}
