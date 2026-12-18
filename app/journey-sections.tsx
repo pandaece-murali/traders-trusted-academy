@@ -82,11 +82,11 @@ export default function JourneySections() {
       <section className="shorts-section" id="case-study-reels" aria-labelledby="shorts-title">
         <header className="journey-inner shorts-heading">
           <div className="shorts-copy">
-            <span className="journey-eyebrow"><span /> FOLLOW OUR JOURNEY</span>
-            <h2 id="shorts-title">Daily Insights on <span className="content-highlight content-highlight--coral">YouTube Shorts</span></h2>
+            <span className="journey-eyebrow"><span /> FOLLOW OUR <strong>JOURNEY</strong></span>
+            <h2 id="shorts-title">Daily Insights on <span className="content-highlight content-highlight--coral content-highlight--gradient">YouTube Shorts</span></h2>
             <p>Short-form education. Real market breakdowns. No hype — just structured learning in 60 seconds or less.</p>
           </div>
-          <span className="shorts-section-mark" aria-hidden="true">SHORTS <b>↗</b></span>
+          <span className="shorts-section-mark" aria-hidden="true"><strong>SHORTS</strong> <b>↗</b></span>
         </header>
         <div className="journey-inner video-grid" aria-label="Options education student stories">
           {academyVideos.map((video) => (
@@ -114,7 +114,7 @@ export default function JourneySections() {
         <div className="journey-inner">
           <header className="journey-heading transparency-heading">
             <span className="journey-eyebrow"><span /> RADICAL TRANSPARENCY</span>
-            <h2 id="transparency-title">Let&apos;s Talk About <span className="content-highlight content-highlight--gold">Risk Honestly.</span></h2>
+            <h2 id="transparency-title">Let&apos;s Talk About <span className="content-highlight content-highlight--gold content-highlight--gradient">Risk Honestly.</span></h2>
             <p>We believe in full transparency. Financial education should empower you with realistic expectations rather than dangerous promises.</p>
           </header>
           <RiskCardStack cards={riskPoints} />
@@ -129,7 +129,7 @@ export default function JourneySections() {
           </div>
           <div className="instructor-copy">
             <span className="journey-eyebrow"><span /> MEET YOUR INSTRUCTOR</span>
-            <h2 id="instructor-title">Bharat Sharma</h2>
+            <h2 id="instructor-title">Bharat <span className="content-highlight content-highlight--gold content-highlight--gradient">Sharma</span></h2>
             <p className="instructor-role">Founder, Mentor &amp; Trader</p>
             <blockquote>&ldquo;A Mentor Should Teach From the Market, Not Just From a Book.&rdquo;</blockquote>
             <p>Bharat Sharma is an NISM-qualified professional, active trader, and crypto investor with 10+ years of practical experience across the Forex, Stock, and Cryptocurrency markets. He strongly believes that trading education should come from real market experience, not just theory.</p>
@@ -148,7 +148,7 @@ export default function JourneySections() {
         <div className="journey-inner">
           <header className="journey-heading">
             <span className="journey-eyebrow"><span /> TRANSPARENT ANSWERS</span>
-            <h2 id="faq-title">Frequently Asked <span className="content-highlight content-highlight--gold">Questions</span></h2>
+            <h2 id="faq-title">Frequently Asked <span className="content-highlight content-highlight--gold content-highlight--gradient">Questions</span></h2>
             <p>Everything you need to know about our program before deciding to enroll.</p>
           </header>
           <div className="question-grid">
@@ -163,11 +163,11 @@ export default function JourneySections() {
         <div className="next-step-orbit" aria-hidden="true" />
         <div className="journey-inner next-step-inner">
           <span className="journey-eyebrow"><span /> TAKE THE NEXT STEP</span>
-          <h2 id="next-step-title">Build Understanding Before <span className="content-highlight content-highlight--mint">Taking Decisions.</span></h2>
+          <h2 id="next-step-title">Build Understanding Before <span className="content-highlight content-highlight--mint content-highlight--gradient">Taking Decisions.</span></h2>
           <p>Explore the curriculum, understand the methodology, and decide whether the program is right for your learning goals.</p>
           <div className="next-step-actions">
-            <a href="#syllabus-download">Explore program <span aria-hidden="true">↗</span></a>
-            <a href="https://wa.me/919559421062" target="_blank" rel="noreferrer">Talk to the team <span aria-hidden="true">↗</span></a>
+            <a href="#syllabus-download"><span className="cta-label">Explore program <span aria-hidden="true">↗</span></span></a>
+            <a href="https://wa.me/919559421062" target="_blank" rel="noreferrer"><span className="cta-label">Talk to the team <span aria-hidden="true">↗</span></span></a>
           </div>
           <small>Educational program · No guaranteed returns · Market risk applies</small>
         </div>
@@ -179,7 +179,7 @@ export default function JourneySections() {
             <div className="footer-brand-block">
               <a className="brand footer-brand" href="#top" aria-label="Traders Trusted Academy home"><Image className="brand-logo brand-logo-footer" src="/traders-trusted-logo.png" alt="Traders Trusted Academy" width={967} height={594} /></a>
               <p>India&apos;s premier mentorship institute for institutional option selling, non-directional hedging, and quantitative risk management. Built for disciplined working professionals and serious traders.</p>
-              <div className="footer-rating"><span aria-label="5 stars">★★★★★</span><strong>4.9/5</strong><i />2,500+ Alumni Mentored</div>
+              <div className="footer-rating"><span aria-label="5 stars">★★★★★</span><strong>4.9/5</strong><i /><span className="footer-rating-caption">2,500+ Alumni Mentored</span></div>
             </div>
             <div className="footer-nav-block">
               <h3>Explore</h3>

@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { getFoilPointerProps } from "./foil-pointer";
 
 const modules = [
   {
     number: "01",
-    color: "#1769aa",
+    color: "#8bdcff",
     title: "Credit Spreads",
     summary: "Build defined-risk credit spreads",
     icon: "spread",
@@ -14,7 +15,7 @@ const modules = [
   },
   {
     number: "02",
-    color: "#0a9b88",
+    color: "#62e6bf",
     title: "Hedging Techniques",
     summary: "Hedge volatility and portfolio risk",
     icon: "hedge",
@@ -23,7 +24,7 @@ const modules = [
   },
   {
     number: "03",
-    color: "#7352a3",
+    color: "#d3b4ff",
     title: "Iron Condors",
     summary: "Trade non-directional ranges",
     icon: "condor",
@@ -32,7 +33,7 @@ const modules = [
   },
   {
     number: "04",
-    color: "#e97822",
+    color: "#ffb18a",
     title: "Strike Selection",
     summary: "Select strikes with probability",
     icon: "strike",
@@ -41,7 +42,7 @@ const modules = [
   },
   {
     number: "05",
-    color: "#3976b8",
+    color: "#87bbff",
     title: "Theta & Time Decay",
     summary: "Use theta and time decay",
     icon: "theta",
@@ -50,7 +51,7 @@ const modules = [
   },
   {
     number: "06",
-    color: "#bf5a54",
+    color: "#ff9f9f",
     title: "Trade Adjustments",
     summary: "Adjust positions by clear rules",
     icon: "adjust",
@@ -59,7 +60,7 @@ const modules = [
   },
   {
     number: "07",
-    color: "#33876f",
+    color: "#8fe0b7",
     title: "Position Sizing",
     summary: "Size trades to protect capital",
     icon: "sizing",
@@ -68,7 +69,7 @@ const modules = [
   },
   {
     number: "08",
-    color: "#475b78",
+    color: "#c3d1e2",
     title: "Capital Protection",
     summary: "Set drawdown and loss limits",
     icon: "protect",
@@ -131,7 +132,7 @@ export default function SyllabusSection() {
       <div className="syllabus-inner">
         <header className="syllabus-heading">
           <span className="syllabus-eyebrow"><span /> THE SYLLABUS</span>
-          <h2 id="syllabus-title">Inside the <span className="content-highlight content-highlight--gold">Professional</span><br className="syllabus-break" /> Option Selling Program</h2>
+          <h2 id="syllabus-title">Inside the <span className="content-highlight content-highlight--gold content-highlight--gradient">Professional</span><br className="syllabus-break" /> Option Selling Program</h2>
           <p>A structured 8-module curriculum engineered to turn complex options concepts into actionable, high-probability frameworks.</p>
           <div className="syllabus-cover-meta"><span>PROGRAM YEAR · 2026</span><span>BY TRADERS TRUSTED ACADEMY</span></div>
           <span className="syllabus-author-badge" aria-hidden="true"><b>TTA</b><span>TRADERS TRUSTED ACADEMY</span></span>
@@ -152,11 +153,13 @@ export default function SyllabusSection() {
           </div>
         </div>
 
-        <div className="syllabus-download" id="syllabus-download">
+        <div className="syllabus-download foil-card" id="syllabus-download" {...getFoilPointerProps()}>
           <span className="rainbow-border-glow" aria-hidden="true" />
           <span className="rainbow-border-spin" aria-hidden="true" />
+          <span className="foil-sheet" aria-hidden="true" />
+          <span className="foil-glare" aria-hidden="true" />
           <div className="download-copy"><span className="download-mark" aria-hidden="true">↓</span><span><strong>Explore the complete curriculum</strong><small>Keep the 8-module program outline for reference.</small></span></div>
-          <button className="download-button" type="button" onClick={() => setLeadFormOpen(true)}>Download detailed syllabus PDF <span aria-hidden="true">&#8599;</span></button>
+          <button className="download-button" type="button" onClick={() => setLeadFormOpen(true)}><span className="cta-label">Download detailed syllabus PDF <span aria-hidden="true">&#8599;</span></span></button>
         </div>
       </div>
 

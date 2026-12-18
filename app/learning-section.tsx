@@ -42,7 +42,7 @@ export default function LearningSection() {
         <header className="learning-heading">
           <div className="learning-heading-copy">
             <span className="learning-eyebrow"><span /> THE LEARNING EXPERIENCE</span>
-            <h2 id="learning-title">Learn From the <span className="content-highlight content-highlight--mint">Process</span><br />Behind the Trade</h2>
+            <h2 id="learning-title">Learn From the <span className="content-highlight content-highlight--mint content-highlight--gradient">Process</span><br />Behind the Trade</h2>
           </div>
           <p>Understand how professional decision-making is structured — from initial market volatility analysis and strategy selection to systematic risk management and trade review.</p>
         </header>

@@ -4,6 +4,7 @@ import HighlightReveal from "./highlight-reveal";
 import IconEntrance from "./icon-entrance";
 import JourneySections from "./journey-sections";
 import LearningSection from "./learning-section";
+import NeonSign from "./neon-sign";
 import PhilosophySection from "./philosophy-section";
 import PressRipple from "./press-ripple";
 import RealitySection from "./reality-section";
@@ -40,19 +41,19 @@ export default function Home() {
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </nav>
-          <a className="header-cta" href="#syllabus-download">Reserve your seat <span aria-hidden="true">↗</span></a>
+          <a className="header-cta" href="#syllabus-download"><span className="cta-label">Reserve your seat <span aria-hidden="true">↗</span></span></a>
         </header>
 
         <div className="hero-content" id="top">
           <div className="hero-copy">
-            <div className="admission"><span className="live-dot" /> Admission Open <i /> Limited Seats Left</div>
-            <h1 id="hero-title">Learn Options<br />With a <em className="content-highlight content-highlight--mint">System</em> —<br />Not Guesswork.</h1>
+            <div className="admission"><span className="live-dot" /> Admission <NeonSign /> <i /> Limited Seats Left</div>
+            <h1 id="hero-title">Learn <em className="content-highlight content-highlight--gold">Options</em><br />With a <em className="content-highlight content-highlight--gold">System</em> —<br />Not <em className="content-highlight content-highlight--gold">Guesswork</em>.</h1>
             <p className="hero-description">
               Understand hedging, probability, position sizing and risk management through a structured approach to options education — designed for working professionals who value discipline over hype.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#syllabus-download">Reserve your seat <span aria-hidden="true">↗</span></a>
-              <a className="button button-secondary" href="#syllabus-download">View curriculum <span aria-hidden="true">↓</span></a>
+              <a className="button button-primary" href="#syllabus-download"><span className="cta-label">Reserve your seat <span aria-hidden="true">↗</span></span></a>
+              <a className="button button-secondary" href="#syllabus-download"><span className="cta-label">View curriculum <span aria-hidden="true">↓</span></span></a>
             </div>
             <div className="benefit-list" aria-label="Course highlights">
               {benefits.map((benefit, index) => (
@@ -114,7 +115,7 @@ export default function Home() {
       <aside className="bottom-pin" aria-label="Academy curriculum">
         <div className="bottom-pin-inner">
           <span><strong>Risk-first options education</strong><small>Build a structured process before taking decisions.</small></span>
-          <a href="#syllabus-download">View curriculum <span aria-hidden="true">↗</span></a>
+          <a href="#syllabus-download"><span className="cta-label">View curriculum <span aria-hidden="true">↗</span></span></a>
         </div>
       </aside>
     </>

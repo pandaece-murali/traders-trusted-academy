@@ -22,7 +22,7 @@ export default function ShimmerImage({ src, alt }: ShimmerImageProps) {
         src={src}
         alt={alt}
         ref={imageRef}
-        loading="lazy"
+        loading="eager"
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}

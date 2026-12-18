@@ -94,8 +94,8 @@ export default function PhilosophySection() {
     <section className="philosophy-section" id="philosophy" ref={sectionRef} aria-labelledby="philosophy-title">
       <div className="philosophy-inner">
         <header className="philosophy-heading">
-          <span className="philosophy-eyebrow"><span /> OUR CORE PHILOSOPHY</span>
-          <h2 id="philosophy-title">A More <span className="content-highlight content-highlight--mint">Disciplined</span> Way to Learn Options</h2>
+          <span className="philosophy-eyebrow"><span /> OUR <strong>CORE PHILOSOPHY</strong></span>
+          <h2 id="philosophy-title">A More <span className="content-highlight content-highlight--mint content-highlight--gradient">Disciplined</span> Way to Learn Options</h2>
           <p>We replace speculation, luck, and emotional stress with systematic risk evaluation and mathematical probability.</p>
         </header>
 
